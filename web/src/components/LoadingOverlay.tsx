@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Check, LayoutTemplate, Palette, Download } from 'lucide-react';
 
 interface LoadingOverlayProps {
@@ -12,15 +11,7 @@ const stages = [
 ];
 
 export function LoadingOverlay({ progress }: LoadingOverlayProps) {
-  const [currentStage, setCurrentStage] = useState(stages[0]);
-
-  useEffect(() => {
-    // Find the highest stage that the current progress has passed
-    const stage = [...stages].reverse().find(s => progress >= s.progressTrigger);
-    if (stage) {
-      setCurrentStage(stage);
-    }
-  }, [progress]);
+  const currentStage = [...stages].reverse().find(s => progress >= s.progressTrigger) ?? stages[0];
 
   const icons = [Check, LayoutTemplate, Palette, Download];
   const labels = ['Outline', 'Slides', 'Styling', 'Export'];
@@ -37,7 +28,7 @@ export function LoadingOverlay({ progress }: LoadingOverlayProps) {
         <div className="particle p5"></div>
         <div className="particle p6"></div>
 
-        <div className="brand text-accent">SlideCraft AI</div>
+        <div className="brand text-accent">SlideCrafter AI</div>
 
         <div className="slide-stack">
           <div className="slide slide-3 bg-accent/10 border-accent/20"></div>

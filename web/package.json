@@ -1,8 +1,8 @@
 {
-  "name": "slidecrafter-ai-web",
+  "name": "slidecrafter-ai",
   "private": true,
-  "version": "1.0.0",
-  "description": "Frontend web client for SlideCrafter AI — premium open-source presentation engine.",
+  "version": "2.0.0",
+  "description": "SlideCrafter AI — Open-source browser-native presentation compiler powered by Gemini & GitHub Models, multi-format document extraction, and a self-healing PptxGenJS sandbox.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -16,9 +16,12 @@
     "@vercel/analytics": "^2.0.1",
     "gsap": "^3.15.0",
     "lucide-react": "^1.16.0",
+    "mammoth": "^1.12.0",
+    "pdfjs-dist": "^5.7.284",
     "pptxgenjs": "^4.0.1",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

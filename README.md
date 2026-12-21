@@ -1,201 +1,149 @@
-# 🎨 SlideCrafter AI — Premium Open-Source Presentation Engine
+# SlideCrafter AI
 
-SlideCrafter AI is an agency-grade presentation engine designed to engineer high-converting "persuasion architectures" rather than boring corporate slides. Powered by a **dual-model AI brain** (Google Gemini & GitHub Models Copilot Inference) and a **browser-native PowerPoint compiler**, SlideCrafter AI generates fully-styled, design-rich, editable `.pptx` decks complete with contextual AI stock images in seconds.
+[![Live Demo](https://img.shields.io/badge/Live%20App-slidecrafter--ai.vercel.app-C73E21?style=flat-square)](https://slidecrafter-ai.vercel.app)
+[![License: MIT](https://img.shields.io/badge/License-MIT-111827?style=flat-square)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-2563EB?style=flat-square)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square)](https://www.typescriptlang.org/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square)](https://vite.dev/)
 
----
+An open-source, browser-native AI presentation compiler that transforms short prompts, long research briefs, and uploaded documents (PDF, DOCX, XLSX/CSV, and chart screenshots) into fully editable widescreen `.pptx` decks.
 
-## 🚀 Key Capabilities
-
-*   **🧠 Dual-Model Inference Brain:** 
-    *   **Google Gemini API:** Direct, lightning-fast structured JSON generation using Gemini 2.5 Flash.
-    *   **GitHub Models Catalog:** Full support for enterprise and reasoning models including **OpenAI (GPT-4o, o3-mini, o4-mini)**, **Meta (Llama 4)**, **xAI (Grok 3)**, **DeepSeek (R1)**, and **Mistral**.
-*   **💻 Browser-Native Slide Compilation:** Compiles decks client-side in the browser using `pptxgenjs`, eliminating backend lag and keeping private API keys and slide data fully secure on your machine.
-*   **🖼️ Pollinations AI Image Engine (`gen.pollinations.ai`):** Automatically creates, fetches, and embeds high-fidelity professional stock photography matching each slide's specific content. It also features CORS-compliant direct-binary bundling to guarantee PowerPoint files never corrupt.
-*   **📊 Dynamic Chart Visualizer:** Generates interactive CSS previews for data-rich slide types (such as Bar and Doughnut charts) which translate directly into native, fully-editable Microsoft PowerPoint chart components upon export.
-*   **✨ Pro Max Glassmorphic UI:** A premium, modern web panel built on React + Vite + Tailwind CSS featuring fluid GSAP micro-animations, real-time 16:9 widescreen slide cards, and an elegant progressive transition loading overlay.
+All v2.0 engine features — including multi-format document extraction, multimodal Vision data mining, Lucide icon rasterization, randomized design variety, and the self-healing layout QA sandbox — are completely free and MIT-licensed.
 
 ---
 
-## 📁 Repository Architecture
+## Key Capabilities
 
-The project is structured to keep the core React web app, design tokens, CLI tools, and agent instructions modular and highly organized:
-
-```text
-SlideCrafter-AI/
-├── README.md                   ← You are here (Core repo roadmap)
-├── .gitignore                  ← Root Git filter (safely ignores binaries, env, and node_modules)
-├── .env.example                ← Template configuration for API credentials
-├── package.json                ← Legacy/root CLI configurations
-├── requirements.txt            ← CLI Python dependencies
-├── AGENT.md                    ← Master directives for coding assistant pairing
-├── elite_ppt_system_prompt.md  ← Gold-standard system prompt defining design layouts
-├── content-agent.md            ← Context rules for the narrative content generator
-├── slide-builder-agent.md      ← Context rules for the visual slide composer
-├── slide-schema.json.md        ← Canonical JSON schema for structured model outputs
-├── generate.js                 ← Node.js legacy CLI slide generation entry point
-├── generate.py                 ← Python legacy CLI slide generation entry point
-├── engine.js                   ← Node.js CLI pptxgenjs compiler
-├── engine.py                   ← Python CLI python-pptx compiler
-├── ppt_generator_loading.html  ← Legacy HTML dashboard layout
-│
-├── design-system/              ← Design tokens and CSS specifications
-│   └── pptgen/
-│       └── MASTER.md           ← Central design rules (color schemes, font pairings)
-│
-└── web/                        ← 💻 SlideCrafter AI React Frontend (Vite)
-    ├── package.json            ← Web application dependencies (React, GSAP, pptxgenjs)
-    ├── vite.config.ts          ← Vite compiler and dev server settings
-    ├── tsconfig.json           ← TypeScript configurations
-    ├── index.html              ← HTML container
-    ├── public/
-    │   └── favicon.svg         ← App brand icon
-    └── src/
-        ├── App.tsx             ← Main controller and interface coordinator
-        ├── index.css           ← Global glassmorphic stylesheet and animation keyframes
-        ├── main.tsx            ← React bootstrap entry point
-        ├── assets/             ← Local brand assets
-        ├── components/         ← Core modular UI widgets
-        │   ├── ConfigurationPanel.tsx ← Theme, model selection, and prompt inputs
-        │   ├── PreviewPane.tsx        ← 16:9 slide renderer and pptxgenjs compilation caller
-        │   └── LoadingOverlay.tsx     ← CSS-animated generation progress state
-        └── lib/                ← API connectors and compiling engines
-            ├── gemini.ts              ← Google Gemini API client & system prompt definition
-            ├── github-models.ts       ← GitHub Models Inference API client
-            └── engine-js.ts           ← browser-native PPTX layout builder & image parser
-```
+- **Dual-Provider LLM Compiler**
+  - **Google Gemini (`gemini-3.1-flash-lite`)** via Google AI Studio (1M context window, 65K output tokens).
+  - **GitHub Models Inference API** supporting OpenAI (`gpt-4.1`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4o-mini`, `o4-mini`, `o3-mini`), Meta (`Llama 4 Maverick`, `Llama 4 Scout`), xAI (`Grok 3`, `Grok 3 Mini`), DeepSeek (`DeepSeek R1`), and Mistral (`Mistral Medium 3`).
+- **Multi-Format Document & Vision Ingestion (Client-Side)**
+  - **PDF** text extraction via bundled `pdfjs-dist` worker (zero external CDN dependency).
+  - **Word (`.docx`)** extraction via `mammoth`.
+  - **Spreadsheets (`.xlsx`, `.xls`, `.csv`)** converted into structured Markdown tables via `xlsx`.
+  - **Images & Chart Screenshots** analyzed via Gemini Vision (`gemini-3.1-flash-lite`) or GitHub Models Vision (`openai/gpt-4o-mini`) to extract numbers, labels, and tables directly into slide context.
+- **Sandboxed Visual QA & Self-Healing Loop**
+  - Generated `PptxGenJS` scripts execute inside a dry-run `MockPptxGen` sandbox before rendering.
+  - `validateLayout()` performs widescreen (`13.33" × 7.5"`) canvas bounds checks, text overflow detection, and Axis-Aligned Bounding Box (AABB) text-collision detection.
+  - Runtime exceptions or coordinate collisions automatically trigger up to 3 self-healing repair passes with the selected model.
+- **100% Client-Side `.pptx` Compilation & BYOK Privacy**
+  - Exports native, editable PowerPoint decks directly in the browser with `pptxgenjs`, including editable native charts (`BAR`, `LINE`, `PIE`, `DOUGHNUT`, `AREA`), rasterized Lucide PNG icons, and contextual photography.
+  - Bring-Your-Own-Key (BYOK) architecture: API keys stay in `localStorage` and communicate directly with Google AI Studio or GitHub Models with zero intermediate backend.
+- **8 Theme Presets + Procedural Design Variety**
+  - Select from curated palettes (`Deep Tech`, `Luxury Finance`, `Clean SaaS`, `Climate/ESG`, `Creative Agency`, `Cyber Neon`, `Minimal Light`) or `Auto-Detect` powered by a randomized color/mood/layout/motif directive engine.
 
 ---
 
-## ⚙️ How It Works (System Pipeline)
+## Architecture
 
 ```mermaid
-graph TD
-    User([User Prompt & Config]) --> UI[ConfigurationPanel UI]
-    UI -->|API Key & Config| Controller{App.tsx Coordinator}
-    
-    %% AI Brain Selection %%
-    Controller -->|Option A: Gemini API| Gemini[gemini.ts Client]
-    Controller -->|Option B: GitHub Models| GitHub[github-models.ts Client]
-    
-    Gemini -->|Inference request| Model[AI Model Brain]
-    GitHub -->|Inference request| Model
-    
-    Model -->|Return highly-structured| JSON[Canonical JSON Slide Schema]
-    
-    %% Previews and Compilation %%
-    JSON -->|State Hydration| Preview[PreviewPane.tsx UI]
-    Preview -->|Render 16:9 CSS Cards| CSS[Real-time Interactive Previews]
-    
-    Preview -->|Trigger Export| Compiler[engine-js.ts Browser Compiler]
-    Compiler -->|Asynchronously Fetch| Pollinations[gen.pollinations.ai Image Server]
-    Pollinations -->|CORS Binary Stream| Compiler
-    Compiler -->|Assemble ZIP Bundle| Download([Downloadable Presentation .pptx])
+flowchart TD
+    A["Brief + Reference Files (PDF / DOCX / XLSX / Image)"] --> B["Client File Processor (pdfjs-dist, mammoth, xlsx, Vision API)"]
+    B --> C["Prompt Assembler + Design Variety / Theme Preset"]
+    C --> D{"LLM Provider"}
+    D -->|Google AI Studio| E["Gemini 3.1 Flash-Lite"]
+    D -->|GitHub Models| F["GPT-4.1 / Llama 4 / DeepSeek R1 / Grok 3"]
+    E --> G["Generated PptxGenJS Builder Script"]
+    F --> G
+    G --> H["MockPptxGen Dry-Run Sandbox"]
+    H --> I["validateLayout() Bounds & AABB Collision Audit"]
+    I -->|Crash or Overlap <= 3 passes| D
+    I -->|Pass| J["Interactive 16:9 Preview Pane"]
+    J --> K["Browser PptxGenJS Compiler + Prewarmed PNG Icons"]
+    K --> L["Downloadable Editable .pptx"]
 ```
 
-1.  **Configure Theme & Engine:** The user describes their topic, sets slide length, selects a style preset (Modern Dark, Minimal Light, Neon Tech, warm Editorial, corporate Blue), and inputs their Gemini or GitHub token.
-2.  **Generate Structured Narrative:** The app transmits the topic to the selected LLM with a detailed System Prompt that acts as a creative director. The model outputs a clean JSON object containing titles, bullet insights, KPIs, chart data, and image prompts matching the Slide Schema.
-3.  **Real-Time Review:** The UI parses the JSON instantly and displays aspect-ratio-corrected previews. The user can preview layouts and view custom CSS charts.
-4.  **Browser Compilation:** When clicking **Export**, `engine-js.ts` executes browser-native `pptxgenjs` commands, asynchronously downloads the CORS-compliant generated AI stock images directly, embeds the media into the slides, and packages the presentation into a perfect, fully-editable PowerPoint file!
-
 ---
 
-## 🎨 Creative Theme Presets
+## Quick Start
 
-SlideCrafter AI supports rich, harmonic design presets that map directly to system fonts and curated 60-30-10 color palettes:
+### Prerequisites
 
-| Style Preset | Primary BG | Secondary | Accent (CTA) | Typography Mood | Best For |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Deep Tech** | `#0A0E27` (Midnight) | `#1B2FFF` (Blue) | `#00F5C4` (Neon Teal) | Tech precision (Arial) | Software, AI, Crypto |
-| **Luxury Finance** | `#1A0A00` (Dark Oak) | `#C9A84C` (Gold) | `#F5EDD6` (Champagne) | Executive gravitas (Georgia) | Premium real estate, Wealth |
-| **Clean SaaS** | `#0A0F2C` (Navy) | `#3D5AF1` (Indigo) | `#00D4FF` (Sky Blue) | Tech precision (Calibri) | Modern apps, SaaS pitches |
-| **Climate/ESG** | `#0B3D2E` (Forest) | `#3CB371` (Emerald) | `#E8F5E9` (Mint) | Academic authority (Garamond)| Green tech, Non-profits |
-| **Creative Agency**| `#FF6B6B` (Coral) | `#4ECDC4` (Turquoise) | `#F7FFF7` (Off-white) | Modernity (Trebuchet MS) | Marketing, Portfolios |
+- **Node.js 20+** and `npm`
+- Either a [Google AI Studio API Key](https://aistudio.google.com/apikey) or a [GitHub Personal Access Token](https://github.com/settings/tokens) (classic token with no scopes required for GitHub Models)
 
----
+### Run Locally
 
-## 📝 Canonical Slide Schema
-
-Every generated presentation complies strictly with the following structured JSON output:
-
-```json
-{
-  "title": "A $340B Market With No Clear Winner — Yet",
-  "theme": {
-    "primaryColor": "#0A0F2C",
-    "secondaryColor": "#3D5AF1",
-    "accentColor": "#00D4FF",
-    "fontTitle": "Arial",
-    "fontBody": "Calibri",
-    "darkBackground": true
-  },
-  "slides": [
-    {
-      "index": 1,
-      "type": "title",
-      "title": "Scaling Intelligence: The Next Frontier of Compute",
-      "subtitle": "How decentralized hardware clusters are redefining training costs.",
-      "eyebrow": "CONFIDENTIAL // SCALER TECH",
-      "imageKeywords": "supercomputer, AI training server room, neon cables",
-      "notes": "Good morning. Today we are discussing cost curves in decentralized training..."
-    }
-  ]
-}
-```
-
-*Supported slide types include:* `"title"`, `"content"`, `"stats"`, `"chart"`, `"quote"`, `"image-text"`, `"two-column"`, and `"closing"`.
-
----
-
-## 🛠️ Quick Start (Local Setup)
-
-To launch the premium React Web frontend application locally:
-
-### 1. Initialize and Setup dependencies
-Navigate to the `web/` directory and install the necessary package dependencies:
 ```bash
-cd web
+git clone https://github.com/syedmahi-dev/slidecrafter-ai.git
+cd slidecrafter-ai/web
 npm install
-```
-
-### 2. Launch the Local Dev Server
-Run the development environment locally:
-```bash
 npm run dev
 ```
-Vite will start the server, typically serving the application at **`http://localhost:5176/`** or **`http://localhost:5175/`**. Open the address in your browser to start generating stunning slide decks!
 
-### 3. Open-Source Attribution
-SlideCrafter AI is fully open-sourced under your GitHub repository. Feel free to contribute, add new slide themes, or expand the layout builders inside `engine-js.ts`!
+Open the local URL printed by Vite (typically `http://localhost:5173`).
+
+### Build & Lint Verification
+
+```bash
+cd web
+npm run lint
+npm run build
+```
+
+### Optional: Local `python-pptx` Bridge
+
+When running `npm run dev` on `localhost`, the Vite dev server also exposes `/api/build-python` (configured in `web/vite.config.ts`) if you have Python 3 and `requirements.txt` installed:
+
+```bash
+pip install -r requirements.txt
+```
+
+In production deployments (such as Vercel), SlideCrafter AI uses the browser-native `pptxgenjs` compiler exclusively so no Python server is required.
 
 ---
 
-## 🌐 Deployment to Vercel
+## Deployment (Vercel)
 
-Since the frontend application is located in the `web/` subfolder, follow these specific configurations during Vercel deployment to ensure a zero-config, highly-optimized build:
+1. Import `syedmahi-dev/slidecrafter-ai` in the [Vercel Dashboard](https://vercel.com/new).
+2. Set **Root Directory** to `web`.
+3. Keep the auto-detected **Vite** preset (`Build Command: npm run build`, `Output Directory: dist`).
+4. No server environment variables are required — users supply their own API key in the browser session.
 
-### ⚡ Option 1: Vercel Dashboard (Easiest)
-1. Go to your **[Vercel Dashboard](https://vercel.com/dashboard)** and click **Add New** > **Project**.
-2. Import your GitHub repository: `syedmahi-dev/slidecrafter-ai`.
-3. In the **Configure Project** window, modify the following parameters:
-    *   **Root Directory:** Click *Edit* and select **`web`** (Vercel will automatically detect Vite).
-    *   **Framework Preset:** **Vite** (automatically selected).
-    *   **Build Command:** `npm run build` (or `tsc -b && vite build` which runs automatically).
-    *   **Output Directory:** `dist` (automatically detected).
-4. Leave the *Environment Variables* blank (or populate custom API defaults if desired).
-5. Click **Deploy**. Vercel will build and host your SlideCrafter AI platform with a secure SSL link in less than 30 seconds!
+---
 
-### 💻 Option 2: Vercel CLI
-If you have the Vercel CLI installed locally, run:
-```bash
-# From the root directory, navigate to the web workspace and deploy:
-cd web
-vercel
+## Project Structure
+
+```text
+slidecrafter-ai/
+├── web/                              # React 19 + TypeScript + Vite 8 + Tailwind CSS v4 app
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.ts                # Vite config + optional local python-pptx dev bridge
+│   └── src/
+│       ├── App.tsx                   # Generation pipeline, self-healing QA loop, PPTX export
+│       ├── index.css                 # Tailwind v4 theme tokens & loading animations
+│       ├── components/
+│       │   ├── ConfigurationPanel.tsx # Brief input, provider/model picker, presets, BYOK key
+│       │   ├── FileUploadZone.tsx     # Drag-and-drop multi-file uploader with token counter
+│       │   ├── PreviewPane.tsx        # 16:9 interactive slide preview & native chart preview
+│       │   └── LoadingOverlay.tsx     # Multi-stage compilation progress view
+│       └── lib/
+│           ├── gemini.ts              # Gemini 3.1 Flash-Lite compiler & healer + golden scripts
+│           ├── github-models.ts       # GitHub Models multi-model compiler & healer
+│           ├── file-processor.ts      # PDF, DOCX, XLSX/CSV, and Vision extraction pipeline
+│           ├── script-runner.ts       # MockPptxGen sandbox & AABB validateLayout() auditor
+│           ├── engine-js.ts           # Browser PptxGenJS compiler & SVG-to-PNG rasterizer
+│           ├── icons.ts               # Lucide stroke icon library with sync PNG cache
+│           ├── design-variety.ts      # Procedural color, mood, layout & motif randomizer
+│           ├── theme-presets.ts       # 8 curated presentation themes
+│           └── types.ts               # Shared TypeScript interfaces
+├── elite_ppt_system_prompt.md         # Master system prompt & golden script architecture
+├── design-system/                     # Presentation typography & palette specifications
+├── engine.js / engine.py              # Standalone CLI compilers (Node.js / Python)
+├── generate.js / generate.py          # Standalone CLI generation scripts
+└── LICENSE                            # MIT License
 ```
 
 ---
 
-## 📝 License
+## Security & Privacy Model
 
-This project is open-sourced under the **MIT License**. See the [LICENSE](file:///d:/PPtGen/LICENSE) file for the full copyright and permission terms.
+- **Zero server-side credential storage:** API keys and GitHub tokens are stored only in browser `localStorage` and sent directly to `generativelanguage.googleapis.com` or `models.github.ai`.
+- **Client-side document parsing:** PDFs, Word documents, and spreadsheets are parsed entirely inside your browser; only extracted text is included in the LLM prompt.
 
-Copyright (c) 2026 Syed Mahi. All rights reserved.
+---
+
+## License
+
+MIT License — Copyright (c) 2026 [Syed Mahi](https://syedmahi.me). See [LICENSE](LICENSE) for details.

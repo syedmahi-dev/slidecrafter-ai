@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Presentation, Key, SlidersHorizontal, Sparkles, Layers, GitFork, Cpu, Palette } from 'lucide-react';
 import { GITHUB_MODELS, type GitHubModelId } from '../lib/github-models';
 import { THEME_PRESETS } from '../lib/theme-presets';
+import { FileUploadZone } from './FileUploadZone';
+import type { ProcessedFile } from '../lib/file-processor';
 
 export interface GenerateConfig {
   topic: string;
@@ -11,6 +13,9 @@ export interface GenerateConfig {
   provider: 'gemini' | 'github';
   githubModel: GitHubModelId;
   themePreset: string;
+  extractedText?: string;
+  extractedImages?: string[];
+  extractedData?: unknown[];
 }
 
 interface ConfigurationPanelProps {
@@ -28,14 +33,20 @@ export function ConfigurationPanel({ onGenerate, isGenerating = false }: Configu
   const [provider, setProvider] = useState<'gemini' | 'github'>('gemini');
   const [githubModel, setGithubModel] = useState<GitHubModelId>('openai/gpt-4o-mini');
   const [themePreset, setThemePreset] = useState('auto');
+  const [extractedText, setExtractedText] = useState('');
 
   useEffect(() => {
     localStorage.setItem('slidecraft_api_key', apiKey);
   }, [apiKey]);
 
+  const handleFilesProcessed = useCallback((context: string, _files: ProcessedFile[]) => {
+    void _files;
+    setExtractedText(context);
+  }, []);
+
   const handleGenerate = () => {
     if (!topic || !apiKey) return;
-    onGenerate({ topic, slides, apiKey, engine, provider, githubModel, themePreset });
+    onGenerate({ topic, slides, apiKey, engine, provider, githubModel, themePreset, extractedText });
   };
 
   return (
@@ -56,16 +67,41 @@ export function ConfigurationPanel({ onGenerate, isGenerating = false }: Configu
           <textarea 
             id="topic"
             value={topic}
-            maxLength={2000}
-            rows={4}
+            rows={8}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="e.g., A 10-slide pitch deck for a Series A AI startup. Emphasize our 3.2x ROI and unique data moat..." 
-            className="input-elegant resize-y min-h-[140px]"
+            placeholder={`Paste your complete brief here. The more context you give, the richer and more data-packed your slides will be.
+
+Examples of great input:
+• "AI in Healthcare 2025 — focus on FDA-approved diagnostics, telemedicine growth, and hospital ROI data. Include McKinsey and Deloitte stats."
+• Paste entire research notes, executive summaries, bullet-point data, competitor analysis
+• Include specific numbers, sources, and company names you want cited
+
+No character limit — paste as much context as you want.`}
+            className="input-elegant resize-y min-h-[180px]"
           />
-          <div className="text-right text-xs text-text-muted/60 font-medium font-mono">
-            {topic.length} / 2000
+          <div className="flex justify-between items-center">
+            <div className="text-xs text-text-muted/60 font-medium">
+              {topic.length < 50 && topic.length > 0 && (
+                <span className="text-amber-400/80">💡 Tip: Add more detail for richer, data-packed slides</span>
+              )}
+              {topic.length >= 50 && topic.length < 300 && (
+                <span className="text-text-muted/50">💡 Good start — paste research notes, stats, or data for even better output</span>
+              )}
+              {topic.length >= 300 && topic.length < 1000 && (
+                <span className="text-emerald-400/80">✦ Rich context detected — AI will incorporate your data into slides</span>
+              )}
+              {topic.length >= 1000 && (
+                <span className="text-accent/80">⚡ Deep context mode — AI will mine your input for stats, quotes, and structure</span>
+              )}
+            </div>
+            <div className="text-xs text-text-muted/60 font-medium font-mono">
+              {topic.length.toLocaleString()} chars · ~{Math.ceil(topic.length / 4).toLocaleString()} tokens
+            </div>
           </div>
         </div>
+
+        {/* File Upload Zone */}
+        <FileUploadZone apiKey={apiKey} provider={provider} onContextChange={handleFilesProcessed} />
       </div>
 
       {/* 2. AI Provider Selection */}
@@ -94,7 +130,7 @@ export function ConfigurationPanel({ onGenerate, isGenerating = false }: Configu
                 Google Gemini
               </span>
             </div>
-            <p className="text-xs text-text-muted ml-7 leading-relaxed">Gemini 2.5 Flash — High speed reasoning via Google AI Studio</p>
+            <p className="text-xs text-text-muted ml-7 leading-relaxed">Gemini 3.1 Flash Lite — High speed reasoning via Google AI Studio</p>
           </label>
 
           {/* GitHub Models Option */}
@@ -326,7 +362,7 @@ export function ConfigurationPanel({ onGenerate, isGenerating = false }: Configu
               {isGenerating ? 'Compiling Presentation...' : 'Generate Presentation'}
             </span>
             <span className="text-white/80 text-xs mt-1 font-semibold tracking-wide uppercase">
-              Engine: {provider === 'gemini' ? 'Gemini 2.5 Flash' : GITHUB_MODELS.find(m => m.id === githubModel)?.name}
+              Engine: {provider === 'gemini' ? 'Gemini 3.1 Flash Lite' : GITHUB_MODELS.find(m => m.id === githubModel)?.name}
             </span>
           </div>
         </button>
